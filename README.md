@@ -13,3 +13,5 @@ python3 -m venv .venv && .venv/bin/pip install pillow numpy opencv-python-headle
 ./run.sh 2048 96
 ```
 Proyecto ficticio de demostración.
+
+Demo en línea: https://olivermendez.github.io/casa-3d-demo/
