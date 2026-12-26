@@ -1,0 +1,4 @@
+import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS} from '@gltf-transform/extensions'; import {MeshoptDecoder,MeshoptEncoder} from 'meshoptimizer'
+await MeshoptDecoder.ready; const d=await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder}).read('../web/casa.glb')
+let t=0;const L=d.getRoot().listTextures().map(x=>[x.getImage().length/1e3|0,x.getName(),x.getSize()+'']).sort((a,b)=>b[0]-a[0]);L.forEach(x=>t+=x[0]);console.log('tex KB',t,L.slice(0,14).join(' | '))
+for(const m of d.getRoot().listMeshes()){const o={};let v=0;for(const p of m.listPrimitives()){v+=p.getAttribute('POSITION').getCount();for(const s of p.listSemantics()){o[s]=(o[s]||0)+p.getAttribute(s).getByteLength()/1e6}}console.log(m.getName(),v,Object.entries(o).map(([k,x])=>k+':'+x.toFixed(1)).join(' '))}

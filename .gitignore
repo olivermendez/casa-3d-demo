@@ -1,0 +1,15 @@
+node_modules
+.venv
+assets/m
+assets/h
+assets/t
+bake
+build
+*.blend*
+blender/prev
+blender/shots
+__pycache__
+assets/*.json
+assets/sheet.png
+assets/sky.png
+.DS_Store
